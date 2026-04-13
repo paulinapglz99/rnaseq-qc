@@ -1,0 +1,40 @@
+# config/config_template.yaml
+# RNA-seq QC configuration template
+# Copy this file and edit for your tissue/dataset
+
+# --- Input ---
+counts_path: "/path/to/counts.rds"        # RDS with raw count matrix (must have 'feature' column)
+metadata_path: "/path/to/metadata.txt"     # Tab-delimited metadata
+
+# --- Output ---
+output_dir: "results/MY_TISSUE"            # All outputs go here (data/ and plots/ subdirs)
+prefix: "MY_PREFIX"                        # File name prefix for outputs
+
+# --- Sample filtering ---
+exclude_column: "exclude"                  # Column for exclusion flag (null if absent)
+min_batch_size: 2                          # Min samples per batch to keep
+required_columns: ["ceradsc", "sex"]       # Columns that must be non-NA
+sex_column: "msex"                         # Renamed to "sex" if present
+
+# --- Gene filtering ---
+skip_header_rows: 4                        # Rows to skip at top of count matrix
+cpm_cutoff: 1                              # CPM threshold for low-expression filter
+fdr_method: "fdr"                          # Multiple testing correction
+
+# --- Annotation ---
+ensembl_dataset: "hsapiens_gene_ensembl"
+ensembl_version: 110                       # null for latest release
+ensembl_mirror: "useast"                   # useast, uswest, asia, www
+
+# --- Normalization ---
+correct_gc: true                           # Within-lane GC correction (EDASeq)
+correct_length: false                      # Within-lane length correction (EDASeq)
+tmm_long: 1000                             # 1000 = no length correction in TMM
+tmm_lc: 0                                  # 0 = no length correction in TMM
+
+# --- Batch correction ---
+batch_column: "sequencingBatch"            # Column for ComBat_seq
+
+# --- Diagnostics ---
+n_samples_plot: 12                         # Samples shown in diagnostic plots
+run_cd_diagnostic: false                   # NOISeq CD test (slow)

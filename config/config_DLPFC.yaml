@@ -1,0 +1,39 @@
+# config/config_DLPFC.yaml
+# ROSMAP DLPFC RNA-seq QC configuration
+
+# --- Input ---
+counts_path: "/datos/rosmap/data_by_counts/ROSMAP_counts/counts_by_tissue/DLFPC/full_counts/ROSMAP_RNAseq_rawcounts_DLPFC.rds"
+metadata_path: "/datos/rosmap/data_by_counts/ROSMAP_counts/counts_by_tissue/metadata/DLPFC/RNA_seq_metadata_DLPFC.txt"
+
+# --- Output ---
+output_dir: "results/DLPFC"
+prefix: "ROSMAP_DLPFC"
+
+# --- Sample filtering ---
+exclude_column: "exclude"
+min_batch_size: 2
+required_columns: ["ceradsc", "sex"]
+sex_column: "msex"
+
+# --- Gene filtering ---
+skip_header_rows: 4
+cpm_cutoff: 1
+fdr_method: "fdr"
+
+# --- Annotation ---
+ensembl_dataset: "hsapiens_gene_ensembl"
+ensembl_version: 110
+ensembl_mirror: "useast"
+
+# --- Normalization ---
+correct_gc: true
+correct_length: false
+tmm_long: 1000
+tmm_lc: 0
+
+# --- Batch correction ---
+batch_column: "sequencingBatch"
+
+# --- Diagnostics ---
+n_samples_plot: 12
+run_cd_diagnostic: false
